@@ -49,3 +49,24 @@ fournisseur du nom de domaine :
 | Photo des tournesols, recadrée | [gtknj](https://www.flickr.com/photos/ogachin/3965388197) | CC BY 2.0 |
 | Police IBM Plex Sans 1.1.0 | IBM Corp. | OFL 1.1, `site/fonts/OFL.txt` |
 | Icônes Material du téléphone | Google | Apache 2.0, `licenses/Apache-2.0.txt` |
+
+## Licence
+
+Copyright © 2026 les auteurs de Notium.
+
+Le code et les textes du site sont distribués sous la licence **CeCILL v2.1**
+(texte dans [`LICENSE`](LICENSE), version anglaise ; les versions française et
+anglaise font également foi, voir <https://cecill.info>).
+
+**Le nom « Notium » et le logo (la vague, sous toutes ses formes) ne sont pas
+couverts par cette licence : tous droits réservés.** Ils peuvent servir à
+désigner Notium, par exemple dans un article, et être redistribués avec une
+copie non modifiée du site. Une version modifiée doit porter un autre nom et un
+autre logo.
+
+*The name “Notium” and the logo (the wave, in all its forms) are not covered by
+the CeCILL license: all rights reserved. They may be used to refer to Notium and
+redistributed with unmodified copies. Modified versions must use another name
+and another logo.*
+
+Les ressources tierces ci-dessus conservent leur propre licence.
