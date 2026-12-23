@@ -62,8 +62,10 @@ h1, h2 { font-weight: 300; }
 .top [aria-current] { text-decoration: underline; text-underline-offset: 6px; }
 
 /* Accueil */
-.wave { padding-top: clamp(24px, 3vw, 44px); overflow: hidden; }
-.wave svg { width: 112%; margin-left: -6%; }
+/* La hauteur de la vague est limitée pour que le slogan et le bouton se voient sans défiler.
+   Sur un écran large, le tracé dépasse du dessin et continue jusqu'aux bords. */
+.wave { display: flex; justify-content: center; padding-top: clamp(24px, 3vw, 44px); overflow: hidden; }
+.wave svg { flex: none; height: min(42vw, max(180px, 42vh), 460px); aspect-ratio: 13.3 / 5; overflow: visible; }
 .hero { display: flex; flex-wrap: wrap; align-items: end; gap: 24px 64px; padding-block: clamp(20px, 2vw, 32px) clamp(20px, 3vw, 40px); }
 .hero h1 { flex: 1 1 520px; font-size: clamp(46px, 7vw, 96px); line-height: 1.02; letter-spacing: -.025em; }
 .hero div { flex: 1 1 320px; }
