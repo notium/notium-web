@@ -3,7 +3,8 @@
 - aucune ressource (police, image, style, script) ne vient d'un autre site ;
 - aucun script ;
 - chaque lien interne mène à un fichier ou à une ancre qui existe ;
-- les pages française et anglaise ont la même structure.
+- les pages française et anglaise ont la même structure ;
+- chaque fichier de site/latest/ ne contient qu'un numéro de version.
 """
 
 import re
@@ -15,6 +16,8 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 PAGES = [SITE / "index.html", SITE / "en" / "index.html"]
 # Balises <link> qui déclarent une adresse sans rien charger.
 DECLARATIVE = {"canonical", "alternate"}
+# Lus par les applications installées : ces adresses ne changent jamais.
+LATEST = {"notium.txt", "notium-bg.txt"}
 
 
 class Page(HTMLParser):
@@ -78,6 +81,13 @@ def main():
             errors.append(f"style.css : fichier absent {url}")
     if "@import" in css:
         errors.append("style.css : @import interdit")
+
+    latest = {file.name: file for file in (SITE / "latest").iterdir()}
+    if set(latest) != LATEST:
+        errors.append(f"latest/ : fichiers attendus {sorted(LATEST)}")
+    for name, file in latest.items():
+        if not re.fullmatch(rb"\d+\.\d+\.\d+\n", file.read_bytes()):
+            errors.append(f"latest/{name} : doit contenir seulement un numéro x.y.z")
 
     print("\n".join(errors) or "Site correct.")
     return 1 if errors else 0
