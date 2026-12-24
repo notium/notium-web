@@ -13,7 +13,9 @@ aucune ressource chargée depuis un autre site.
 | `site/en/index.html` | page en anglais |
 | `site/style.css` | mise en forme des deux pages |
 | `site/fonts/`, `site/images/` | police, photo, icône, images de partage |
-| `tests/check_site.py` | contrôles lancés avant chaque mise en ligne |
+| `site/latest/` | numéro de la dernière version de chaque application |
+| `tool/announce.py` | change ce numéro quand une version est publiée |
+| `tests/` | contrôles lancés avant chaque mise en ligne |
 
 ## Modifier le site
 
@@ -26,6 +28,32 @@ python3 -m http.server --directory site   # http://localhost:8000
 
 Les liens de téléchargement mènent à la dernière version publiée sur GitHub :
 rien à changer ici quand une version sort.
+
+## Numéro de la dernière version
+
+Notium et Notium BG lisent une fois par jour
+<https://notium.org/latest/notium.txt> et
+<https://notium.org/latest/notium-bg.txt>. **Ne jamais déplacer ces fichiers** :
+les versions déjà installées continueront à les lire.
+
+Le numéro change tout seul : à la fin de la publication d'une version, le
+workflow « Windows » de chaque application lance `tool/announce.py`, qui écrit
+dans `main`. Il utilise une clé d'accès par application, à créer une seule
+fois :
+
+```sh
+ssh-keygen -t ed25519 -N '' -C 'annonce notium' -f notium-annonce
+```
+
+1. Dans ce dépôt, *Settings → Deploy keys → Add deploy key* : coller le contenu
+   de `notium-annonce.pub` et cocher *Allow write access*.
+2. Dans le dépôt de l'application, *Settings → Secrets and variables → Actions →
+   New repository secret* : nom `ANNOUNCE_KEY`, valeur le contenu de
+   `notium-annonce`.
+3. Supprimer les deux fichiers.
+
+Recommencer avec une autre clé pour Notium BG : GitHub refuse la même clé deux
+fois.
 
 ## Mise en ligne
 
